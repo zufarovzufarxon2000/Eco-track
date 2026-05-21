@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashil Makon — Ekologik Platforma</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="screen-login" class="screen active">
+        <div>
+            <div class="header-row">
+                <a href="#" class="logo">Yashil<span>Makon</span></a>
+                <span style="font-size: 1.5rem;">🌳</span>
+            </div>
+            <div class="badge-green">✨ Sayyoramiz kelajagi o'z qo'limizda</div>
+            <h1>Tizimga kirish</h1>
+            <p class="subtitle">Eko-profilingizga kiring yoki mavjud email orqali tekshiruvdan o'ting.</p>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email manzilingiz</label>
+                    <input type="email" id="login-email" placeholder="ism@yashil.uz" class="form-input" required>
+                    <div id="email-error" class="error-message"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Parol</label>
+                    <input type="password" id="login-pass" placeholder="••••••••" class="form-input" required>
+                </div>
+                <button type="submit" class="btn-primary" style="margin-top: 0.5rem;">Tizimga kirish ➔</button>
+            </form>
+
+            <div class="divider">
+                <div class="divider-line"></div>
+                <span class="divider-text">Tizimdagi namunaviy foydalanuvchilar</span>
+                <div class="divider-line"></div>
+            </div>
+            <p style="font-size: 11px; color: #6b7280; text-align: center; margin-top: -0.5rem;">
+                Mavjud tayyor profil: <b>ali@yashil.uz</b> yoki <b>valijon@gmail.com</b>
+            </p>
+        </div>
+        <div class="footer-text">Yangi profil ochish? <a href="#" onclick="goToStep2()">Ro'yxatdan o'tish</a></div>
+    </div>
+
+
+    <div id="screen-profile" class="screen">
+        <div>
+            <div class="header-row">
+                <a href="#" class="logo">Yashil<span>Makon</span></a>
+                <span class="badge-step">2 / 3-Bosqich</span>
+            </div>
+            <h1>Eko-Profil ochish</h1>
+            <p class="subtitle">Yashash joyingizni tanlang (O'zbekiston viloyatlari va dunyo davlatlari).</p>
+
+            <div class="form-group">
+                <label class="form-label">Ismingiz va Familiyangiz</label>
+                <input type="text" id="profile-name" placeholder="Masalan: Jasur Toshmatov" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Yashash elektron pochtangiz (Yangi ochiladigan)</label>
+                <input type="email" id="profile-new-email" placeholder="yangi@gmail.com" class="form-input">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label class="form-label">Yashash davlati va hududi</label>
+                <div class="select-wrapper">
+                    <select id="profile-city" class="form-select">
+                        <optgroup label="O'zbekiston Respublikasi">
+                            <option>Toshkent shahri</option>
+                            <option>Toshkent viloyati</option>
+                            <option>Samarqand viloyati</option>
+                            <option>Buxoro viloyati</option>
+                            <option>Andijon viloyati</option>
+                            <option>Farg'ona viloyati</option>
+                            <option>Namangan viloyati</option>
+                            <option>Xorazm viloyati</option>
+                            <option>Navoiy viloyati</option>
+                            <option>Qashqadaryo viloyati</option>
+                            <option>Surxondaryo viloyati</option>
+                            <option>Jizzax viloyati</option>
+                            <option>Sirdaryo viloyati</option>
+                            <option>Qoraqalpog'iston Respublikasi</option>
+                        </optgroup>
+                        <optgroup label="Xalqaro / Dunyo Davlatlari">
+                            <option>AQSH (United States)</option>
+                            <option>Buyuk Britaniya (United Kingdom)</option>
+                            <option>Germaniya (Germany)</option>
+                            <option>Fransiya (France)</option>
+                            <option>Janubiy Koreya (South Korea)</option>
+                            <option>Yaponiya (Japan)</option>
+                            <option>Turkiya (Turkey)</option>
+                            <option>Rossiya (Russia)</option>
+                            <option>Qozog'iston (Kazakhstan)</option>
+                            <option>Birlashgan Arab Amirliklari (UAE)</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label class="form-label">Avatar tanlang</label>
+                <div class="avatar-group">
+                    <button class="avatar-btn active" onclick="selectAvatar(this, '👨‍💻')">👨‍💻</button>
+                    <button class="avatar-btn" onclick="selectAvatar(this, '🌱')">🌱</button>
+                    <button class="avatar-btn" onclick="selectAvatar(this, '👩‍🌾')">👩‍🌾</button>
+                    <button class="avatar-btn" onclick="selectAvatar(this, '🦊')">🦊</button>
+                </div>
+            </div>
+        </div>
+        <button class="btn-primary" onclick="createNewAccount()">Profilni yaratish va tizimga kirish ➔</button>
+    </div>
+
+
+    <div id="screen-dashboard" class="screen dashboard-width">
+        <div class="success-line"></div>
+        <div class="dashboard-content">
+            
+            <div class="header-row" style="margin-bottom: 1.5rem;">
+                <a href="#" class="logo">Yashil<span>Makon</span></a>
+                <button onclick="logout()" class="badge-step" style="cursor:pointer; background-color:#fee2e2; color:#991b1b; border:none;">Chiqish 🚪</button>
+            </div>
+
+            <div class="profile-section">
+                <div class="avatar-loader-box">
+                    <div class="loader-circle"></div>
+                    <div id="user-avatar-display" class="avatar-main">👨‍💻</div>
+                </div>
+                <h2 id="user-name-display">Salom! 👋</h2>
+                <p id="user-location-display" class="subtitle" style="font-size:0.8rem; color:#059669; margin-bottom:0.25rem;">📍 Yuklanmoqda...</p>
+                <div class="level-badge">🏆 Daraja: 1 · <span id="xp-counter">0</span> XP jami ball</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span id="task-counter" class="stat-value">0</span>
+                    <span class="stat-label">Bajarildi</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value highlight">#1</span>
+                    <span class="stat-label">Reytingingiz</span>
+                </div>
+                <div class="stat-box">
+                    <span id="co2-counter" class="stat-value">0.00 kg</span>
+                    <span class="stat-label">CO₂ Tejaldi</span>
+                </div>
+            </div>
+
+            <div class="tasks-section">
+                <h3>Ekologik vazifalar ro'yxati:</h3>
+                <div class="tasks-list">
+                    
+                    <label class="task-item" onclick="toggleTask(this, 50, 2.50)">
+                        <div class="task-left">
+                            <input type="checkbox" class="task-checkbox" onclick="event.stopPropagation()">
+                            <span class="task-title">Yangi manzarali/mevali ko'chat ekdim</span>
+                        </div>
+                        <span class="xp-badge">+50 XP</span>
+                    </label>
+
+                    <label class="task-item" onclick="toggleTask(this, 15, 0.45)">
+                        <div class="task-left">
+                            <input type="checkbox" class="task-checkbox" onclick="event.stopPropagation()">
+                            <span class="task-title">Plastik idishlarni maxsus qutiga topshirdim</span>
+                        </div>
+                        <span class="xp-badge">+15 XP</span>
+                    </label>
+
+                    <label class="task-item" onclick="toggleTask(this, 10, 0.20)">
+                        <div class="task-left">
+                            <input type="checkbox" class="task-checkbox" onclick="event.stopPropagation()">
+                            <span class="task-title">Xonadonda ortiqcha chiroqlarni o'chirdim</span>
+                        </div>
+                        <span class="xp-badge">+10 XP</span>
+                    </label>
+
+                    <label class="task-item" onclick="toggleTask(this, 30, 0.90)">
+                        <div class="task-left">
+                            <input type="checkbox" class="task-checkbox" onclick="event.stopPropagation()">
+                            <span class="task-title">Bugun shaxsiy mashinadan foydalanmadim</span>
+                        </div>
+                        <span class="xp-badge">+30 XP</span>
+                    </label>
+
+                </div>
+            </div>
+
+            <button class="btn-primary" style="padding: 1rem; font-size: 1rem;" onclick="saveProgressToStorage()">Ma'lumotlarni xotiraga saqlash 💾</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. TIZIMDAGI FOYDALANUVCHILAR BAZASI
+        if (!localStorage.getItem('eco_users_db')) {
+            const initialUsers = [
+                { email: "ali@yashil.uz", name: "Ali Valiyev", city: "Samarqand viloyati", avatar: "🌱", xp: 120, co2: 5.4, tasks: 3 },
+                { email: "valijon@gmail.com", name: "Valijon", city: "Toshkent shahri", avatar: "👨‍💻", xp: 45, co2: 1.1, tasks: 1 }
+            ];
+            localStorage.setItem('eco_users_db', JSON.stringify(initialUsers));
+        }
+
+        let currentActiveUser = null; 
+        let selectedAvatarIcon = '👨‍💻';
+
+        // SAHIFA YUKLANGANDA BIRINCHI BO'LIB ISHLAYDIGAN KOD
+        window.onload = function() {
+            let sessionUser = localStorage.getItem('current_eco_session');
+            if (sessionUser) {
+                currentActiveUser = JSON.parse(sessionUser);
+                loadDashboard(currentActiveUser);
+            }
+        };
+
+        // 2. EMAIL MAVJUDLIGINI TEKSHIRISH (LOGIN)
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            let emailInput = document.getElementById('login-email').value.trim().toLowerCase();
+            let errorDiv = document.getElementById('email-error');
+            
+            let usersDatabase = JSON.parse(localStorage.getItem('eco_users_db'));
+            let userFound = usersDatabase.find(u => u.email === emailInput);
+            
+            if (!userFound) {
+                errorDiv.innerText = "❌ Bunday email tizimda ro'yxatdan o'tmagan! Ro'yxatdan o'ting.";
+                errorDiv.style.display = 'block';
+                document.getElementById('login-email').style.borderColor = '#dc2626';
+                return false;
+            } else {
+                errorDiv.style.display = 'none';
+                currentActiveUser = userFound;
+                localStorage.setItem('current_eco_session', JSON.stringify(currentActiveUser));
+                loadDashboard(currentActiveUser);
+            }
+        }
+
+        // 3. RO'YXATDAN O'TISH MANTIQI
+        function createNewAccount() {
+            let inputName = document.getElementById('profile-name').value.trim();
+            let inputEmail = document.getElementById('profile-new-email').value.trim().toLowerCase();
+            let selectCity = document.getElementById('profile-city').value;
+            
+            if(!inputName || !inputEmail) {
+                alert("Iltimos barcha maydonlarni to'ldiring!");
+                return;
+            }
+
+            let usersDatabase = JSON.parse(localStorage.getItem('eco_users_db'));
+            
+            let emailExists = usersDatabase.some(u => u.email === inputEmail);
+            if(emailExists) {
+                alert("❌ Bu email band! Boshqa email kiriting.");
+                return;
+            }
+
+            let newUser = {
+                email: inputEmail,
+                name: inputName,
+                city: selectCity,
+                avatar: selectedAvatarIcon,
+                xp: 0,
+                co2: 0.00,
+                tasks: 0
+            };
+
+            usersDatabase.push(newUser);
+            localStorage.setItem('eco_users_db', JSON.stringify(usersDatabase));
+
+            currentActiveUser = newUser;
+            localStorage.setItem('current_eco_session', JSON.stringify(currentActiveUser));
+            
+            alert(`Tabriklaymiz, profilingiz yaratildi!\nTizimga kirish pochtangiz: ${inputEmail}`);
+            loadDashboard(currentActiveUser);
+        }
+
+        // 4. MA'LUMOTLARNI PANELGA YUKLASH
+        function loadDashboard(user) {
+            document.getElementById('user-name-display').innerText = `Salom, ${user.name}! 👋`;
+            document.getElementById('user-location-display').innerText = `📍 ${user.city}`;
+            document.getElementById('user-avatar-display').innerText = user.avatar;
+            document.getElementById('xp-counter').innerText = user.xp;
+            document.getElementById('task-counter').innerText = user.tasks;
+            document.getElementById('co2-counter').innerText = `${user.co2.toFixed(2)} kg`;
+
+            document.getElementById('screen-login').classList.remove('active');
+            document.getElementById('screen-profile').classList.remove('active');
+            
+            let dashboard = document.getElementById('screen-dashboard');
+            dashboard.classList.add('active');
+            dashboard.classList.add('dashboard-width');
+        }
+
+        // 5. BALLARNI HISOB-KITOB QILISH
+        function toggleTask(taskElement, xpValue, co2Value) {
+            let checkbox = taskElement.querySelector('.task-checkbox');
+            checkbox.checked = !checkbox.checked;
+
+            if (checkbox.checked) {
+                taskElement.classList.add('checked');
+                currentActiveUser.xp += xpValue;
+                currentActiveUser.tasks += 1;
+                currentActiveUser.co2 += co2Value;
+            } else {
+                taskElement.classList.remove('checked');
+                currentActiveUser.xp -= xpValue;
+                currentActiveUser.tasks -= 1;
+                currentActiveUser.co2 -= co2Value;
+            }
+
+            document.getElementById('xp-counter').innerText = currentActiveUser.xp;
+            document.getElementById('task-counter').innerText = currentActiveUser.tasks;
+            document.getElementById('co2-counter').innerText = `${currentActiveUser.co2.toFixed(2)} kg`;
+            
+            localStorage.setItem('current_eco_session', JSON.stringify(currentActiveUser));
+        }
+
+        // 6. XOTIRAGA SAQLASH
+        function saveProgressToStorage() {
+            let usersDatabase = JSON.parse(localStorage.getItem('eco_users_db'));
+            let index = usersDatabase.findIndex(u => u.email === currentActiveUser.email);
+            if(index !== -1) {
+                usersDatabase[index] = currentActiveUser;
+                localStorage.setItem('eco_users_db', JSON.stringify(usersDatabase));
+            }
+            alert("Ajoyib! Ballaringiz qurilma xotirasiga saqlandi.");
+        }
+
+        function logout() {
+            localStorage.removeItem('current_eco_session');
+            location.reload();
+        }
+
+        function goToStep2() {
+            document.getElementById('screen-login').classList.remove('active');
+            document.getElementById('screen-profile').classList.add('active');
+        }
+
+        function selectAvatar(button, avatarChar) {
+            let currentActive = document.querySelector('.avatar-btn.active');
+            if(currentActive) currentActive.classList.remove('active');
+            button.classList.add('active');
+            selectedAvatarIcon = avatarChar;
+        }
+    </script>
+</body>
+</html>
